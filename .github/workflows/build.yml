@@ -1,0 +1,27 @@
+name: build-autoclip
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Clone autoclip source
+        run: git clone --depth 1 https://github.com/zhouxiaoka/autoclip.git src
+      - name: Login to ghcr
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./src
+          file: ./src/Dockerfile
+          push: true
+          tags: ghcr.io/tanziyu56/autoclip:latest
