@@ -27,7 +27,7 @@ jobs:
           tags: ghcr.io/tanziyu56/autoclip:latest
       - name: Trigger Arcane redeploy
         run: |
-          curl -sS -m 30 -X POST "http://nas.tzfish.cn:3552/api/webhooks/trigger/arc_wh_9b8c30e39c37b9d21fdbe5cd3d7ccbd68c0032a0b337f7b09ff31c010bdc015ba857ab68f813727ba4c3a4d9cca43be967a0a2aa87121436572b4131d0c1bd9a5b84db1577db5e018cd3b3dcbf251f4c58df855c061703713c579d08" \
+          curl -sS -m 30 -X POST "http://8.138.230.198:39184/api/webhooks/trigger/arc_wh_9b8c30e39c37b9d21fdbe5cd3d7ccbd68c0032a0b337f7b09ff31c010bdc015ba857ab68f813727ba4c3a4d9cca43be967a0a2aa87121436572b4131d0c1bd9a5b84db1577db5e018cd3b3dcbf251f4c58df855c061703713c579d08" \
             -H "Content-Type: application/json" \
             -d '{"source":"github-actions"}'
           echo "curl exit: $?"
